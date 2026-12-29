@@ -1,10 +1,10 @@
 # Orbit
 
-**A local-first Android app for personal finance, notes, and fitness.**
+**Personal finance, notes, and fitness in one Android app.** The core trackers work offline without an account.
 
-Orbit brings three everyday routines into one dashboard. Check how much you’ve spent this month, find a document you annotated, or pick up your next workout. The core trackers work offline without an account.
+<a href="#money"><img width="24%" src="docs/readme/money.svg" alt="money"></a> <a href="#notes"><img width="24%" src="docs/readme/notes.svg" alt="notes"></a> <a href="#gym"><img width="24%" src="docs/readme/gym.svg" alt="gym"></a> <a href="#ask-orbit"><img width="24%" src="docs/readme/ask-orbit.svg" alt="ask orbit"></a>
 
-[Features](#features) · [Ask Orbit](#ask-orbit) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Getting started](#getting-started) · [Self-host AI](#self-host-ask-orbit) · [Privacy](#privacy)
+[Run Orbit](#getting-started) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Self-host AI](#self-host-ask-orbit) · [Privacy](#privacy)
 
 ## Features
 
@@ -14,13 +14,21 @@ The home screen combines a recent balance chart, monthly spending, and shortcuts
 
 ### Money
 
+<details>
+<summary><strong>Explore accounts, budgets, and balance privacy</strong></summary>
+
 - **Accounts and transactions** — Manage multiple accounts, record income and expenses, transfer funds, and review activity by account.
 - **Budgets and savings** — Set spending limits or savings goals, assign transactions to budgets, and feature a budget on the overview.
 - **Monthly commitments** — See what’s due, record a payment, pay ahead, undo a payment, and review outstanding debt and payment history.
 - **Spending summaries** — Review category totals and balance trends. Choose which accounts contribute to the overview.
 - **Balance privacy** — Hide amounts and reveal them with a six-digit PIN or supported biometrics. Orbit hides them again when the app goes into the background.
 
+</details>
+
 ### Notes
+
+<details>
+<summary><strong>Explore channels, attachments, and PDF tools</strong></summary>
 
 - **Quick Capture** — Write formatted notes, create checklists and packing lists, or attach a photo with a caption.
 - **Channels** — Organize notes in nested channels, search across entries, and reply to an earlier note while keeping the original in context.
@@ -29,11 +37,18 @@ The home screen combines a recent balance chart, monthly spending, and shortcuts
 - **PDF workspace** — Draw, select annotations, and use ruler and shape tools. Export an annotated copy while keeping the original document available.
 - **Access controls** — Protect private notes with a PIN and review a second confirmation before deleting a folder tree.
 
+</details>
+
 ### Gym
+
+<details>
+<summary><strong>Explore training, progress, and nutrition</strong></summary>
 
 - **Training** — Build programs from an editable exercise library, log working sets, time rest periods, and review completed sessions.
 - **Progress** — Track weekly training volume and individual exercise history. Open your Hunter profile from the Progress screen to check your level, rank, and XP.
 - **Nutrition** — Search the bundled food catalog, add custom foods, log portions, and track calorie, protein, carbohydrate, and fat goals.
+
+</details>
 
 #### Nightfall
 
@@ -49,7 +64,30 @@ Each reward counts once per day. Complete all three to earn 100 XP and gain one 
 
 **Frost Gate** is a daily challenge against Veyr, the Frost Warden. Each working set removes 25 of Veyr’s 100 HP. A saved GPS run counts as one set, and logging a meal removes another 25 HP once per day. Warm-ups, practice sessions, and demo runs don’t count.
 
-For example, three working sets and a meal clear the gate and unlock the cosmetic **Frost Sigil**. Four working sets also clear it. Editing today’s records updates the result, and the gate resets each day.
+**Can you clear the gate?** You’ve logged two working sets and a meal. Veyr has 25 HP left. Pick a move to reveal the outcome.
+
+<details>
+<summary><strong>Save a GPS run</strong></summary>
+
+**Gate cleared · 0 HP.** The run counts as your third set. You earn the final 20 XP for today and unlock the Frost Sigil.
+
+</details>
+
+<details>
+<summary><strong>Log another meal</strong></summary>
+
+**25 HP left.** Only your first meal counts toward the gate each day.
+
+</details>
+
+<details>
+<summary><strong>Finish a warm-up set</strong></summary>
+
+**25 HP left.** Warm-ups don’t count. A working set would clear the gate.
+
+</details>
+
+The Frost Sigil is cosmetic. Editing today’s records updates the result, and the gate resets each day.
 
 #### GPS running
 
@@ -57,20 +95,47 @@ Set a distance goal and expand the map to follow your route. With street maps en
 
 During a run, check live and average pace, moving time, elapsed time, speed, and elevation gain when available. Recording continues with the screen locked. Auto-pause uses 10 seconds without GPS movement. After a run, review the route and kilometer splits in your history.
 
+[↑ Back to top](#orbit)
+
 ## Ask Orbit
 
 Ask Orbit uses the current workspace to interpret questions and proposed entries in English or Malay. Local **Quick Ask** shortcuts cover common questions such as today’s spending, recent transactions, and upcoming events.
 
-| Example | What Orbit does |
-| --- | --- |
-| How much did I spend this month? | Calculates the total from the local ledger. |
-| What events are coming up? | Looks up scheduled events in Notes. |
-| Catat RM12 untuk makan tengah hari. | Prepares an expense for review. |
-| Make a packing list for the gym with shoes, a towel, and water. | Drafts a list in Notes. |
+Select a sample prompt to see how Orbit handles it.
+
+<details>
+<summary><strong>How much did I spend this month?</strong></summary>
+
+Calculates the total from the local ledger.
+
+</details>
+
+<details>
+<summary><strong>What events are coming up?</strong></summary>
+
+Looks up scheduled events in Notes.
+
+</details>
+
+<details>
+<summary><strong>Catat RM12 untuk makan tengah hari.</strong></summary>
+
+Prepares an expense for review.
+
+</details>
+
+<details>
+<summary><strong>Make a packing list for the gym with shoes, a towel, and water.</strong></summary>
+
+Drafts a list in Notes.
+
+</details>
 
 For changes, Orbit shows a **preview before saving**. Review the amount, category, or note content and confirm the entry. You can also dismiss the proposal.
 
 The repository includes a hosted AI client and an optional on-device inference module. **The public build uses placeholder hosted endpoints.** Full hosted conversations require a compatible backend. Local Quick Ask shortcuts do not require that service.
+
+[↑ Back to top](#orbit)
 
 ## Architecture
 
@@ -104,6 +169,8 @@ Orbit uses a single Android activity with Compose navigation. Each feature owns 
 
 See the [version catalog](gradle/libs.versions.toml) and [app build script](app/build.gradle.kts) for dependency details.
 
+[↑ Back to top](#orbit)
+
 ## Getting started
 
 Install Android Studio, JDK 17, and Android SDK Platform 35. Use a device or emulator running Android 8.0 (API 26) or later.
@@ -114,17 +181,23 @@ Install Android Studio, JDK 17, and Android SDK Platform 35. Use a device or emu
 
 To build the debug APK and run the JVM unit tests from the repository root, use the Gradle wrapper.
 
-**Windows PowerShell**
+<details>
+<summary><strong>Windows PowerShell</strong></summary>
 
 ```powershell
 .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
 ```
 
-**macOS or Linux**
+</details>
+
+<details>
+<summary><strong>macOS or Linux</strong></summary>
 
 ```bash
 sh gradlew :app:assembleDebug :app:testDebugUnitTest
 ```
+
+</details>
 
 The debug APK is written to `app/build/outputs/apk/debug/`.
 
@@ -156,3 +229,4 @@ Keep machine-specific settings in the ignored root `local.properties` file. Add 
 - **Location** — Recording a run requires location permission. Gym backups include saved GPS routes. Enabling street maps sends tile requests to OpenStreetMap, which can reveal your approximate viewing area and IP address.
 - **Hosted AI** — With consent, the hosted client sends requests and relevant context to the configured service. You can revoke consent in the app.
 
+[↑ Back to top](#orbit)

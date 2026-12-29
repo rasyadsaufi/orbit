@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="142" viewBox="0 0 212 142">
+  <title>Money · Track spending</title>
+  <rect x="1" y="1" width="210" height="140" rx="18" fill="#111926" stroke="#344157"/>
+  <g stroke="#74edc8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path transform="translate(16 15)" d="M5 9h34v27H5z M5 9l26-6v6 M39 18H27v10h12 M31 23h1"/>
+    <path d="M175 33h13v13m0-13-15 15"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="20" y="91" font-size="26" font-weight="bold" fill="white">Money</text>
+    <text x="20" y="118" font-size="17" fill="#74edc8">Track spending</text>
+  </g>
+</svg>
