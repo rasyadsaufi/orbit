@@ -127,7 +127,7 @@ Keep machine-specific settings in the ignored root `local.properties` file. Add 
 3. Replace the placeholder URLs in Android and rebuild the app.
 4. Enter only your Orbit token in **Settings → Ask Orbit AI** and test the connection.
 
-[Follow the step-by-step tutorial](backend/cloudflare-worker/README.md) for commands, file links, and troubleshooting. Money and Notes use Gemini. Gym cloud routing is disabled. No n8n setup is required.
+[Follow the step-by-step tutorial](backend/cloudflare-worker/README.md) for commands, file links, and troubleshooting. Cloud requests for Money and Notes go directly to your Cloudflare Worker, which calls Gemini. Gym cloud routing is disabled.
 
 ## Privacy
 

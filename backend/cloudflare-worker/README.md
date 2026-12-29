@@ -1,6 +1,6 @@
 # Self-host Ask Orbit with Cloudflare Workers and Gemini
 
-Use your own Cloudflare account and Gemini project to enable cloud requests for **Money** and **Notes**. Gym cloud routing is disabled. The Worker runs independently of n8n. You can skip this guide if you only want offline tracking and local Quick Ask shortcuts.
+Use your own Cloudflare account and Gemini project to enable cloud requests for **Money** and **Notes**. Gym cloud routing is disabled. The Android app connects directly to your Worker, which validates requests and calls Gemini. You can skip this guide if you only want offline tracking and local Quick Ask shortcuts.
 
 **No shared backend or API key is provided.** Your Google project supplies the Gemini quota and pays any applicable charges. Anyone with your Worker URL and Orbit token can use that quota. This template uses one shared token with no per-user quotas. Keep it for personal use.
 
