@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orbit</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hi, %1$s</string>
+    <string name="home_morning">Good morning</string>
+    <string name="home_afternoon">Good afternoon</string>
+    <string name="home_evening">Good evening</string>
+    <string name="home_night">Still up</string>
+
+    <!-- Modules -->
+    <string name="module_money">Money</string>
+    <string name="module_money_tagline">Cash flow, balance and where it went</string>
+    <string name="module_gym">Gym</string>
+    <string name="module_gym_tagline">Sessions, lifts and progress</string>
+    <string name="module_notes">Notes</string>
+    <string name="module_notes_tagline">Anything worth keeping</string>
+
+    <!-- Placeholder -->
+    <string name="placeholder_status">Coming soon</string>
+    <string name="placeholder_body">This module is next in line. Nothing here is wired up yet.</string>
+    <string name="placeholder_planned">Planned for this module</string>
+    <string name="placeholder_back">Back to home</string>
+</resources>

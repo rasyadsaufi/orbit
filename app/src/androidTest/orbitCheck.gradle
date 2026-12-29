@@ -1,0 +1,8 @@
+allprojects { p ->
+    p.plugins.withId('com.android.application') {
+        p.androidComponents.finalizeDsl { ext ->
+            ext.defaultConfig.applicationId = 'com.squid.orbit.migrationcheck'
+            ext.defaultConfig.testInstrumentationRunner = 'com.squid.orbit.OrbitMigrationCheck'
+        }
+    }
+}

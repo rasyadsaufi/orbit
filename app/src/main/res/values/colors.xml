@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Pre-Compose window background. Orbit is dark-first regardless of the
+        system setting, so this matches OrbitDarkColors.backgroundBottom and the
+        launch has no pale flash even on a phone in light mode.
+    -->
+    <color name="orbit_window_background">#090B0F</color>
+    <color name="orbit_launcher_background">#0B0C11</color>
+</resources>

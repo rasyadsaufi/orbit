@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="128dp" android:height="128dp" android:viewportWidth="220" android:viewportHeight="220">
+    <path android:strokeColor="#5571e4ff" android:strokeWidth="1" android:pathData="M110 3L217 110 110 217 3 110Z"/>
+    <group android:translateX="-20">
+        <path android:fillColor="#0b1139" android:pathData="M130 51L105 54 65 23 71 82 49 107 69 103 49 131 77 121 67 148 95 137 102 165 130 190Z"/>
+        <path android:fillColor="#426eee" android:pathData="M130 51L108 55 65 23 83 83 60 99 87 94 57 124 87 112 73 141 99 129 105 159 130 190 118 147 105 119 119 114 109 80Z"/>
+        <path android:fillColor="#081533" android:pathData="M75 40L102 63 88 77ZM95 83L113 89 130 61 130 159 116 148 109 124 81 110 101 108 78 87Z"/>
+        <path android:fillColor="#70dbff" android:pathData="M65 23L84 63 80 44 106 58ZM130 51L105 63 96 79 116 65 130 82ZM49 131L81 116 69 129ZM83 86L102 84 116 95Z"/>
+        <path android:fillColor="#344ebd" android:pathData="M130 83L117 110 111 96 115 132 130 150Z"/>
+        <path android:fillColor="#9cf9ff" android:pathData="M130 109L116 145 130 141ZM80 88L110 100 117 109 102 105Z"/>
+        <path android:fillColor="#05ffff" android:pathData="M74 88L114 100 117 110 94 104Z"/>
+        <path android:fillColor="#ffffff" android:pathData="M87 94L109 100 115 107 103 104Z"/>
+    </group>
+    <group android:translateX="240" android:scaleX="-1">
+        <path android:fillColor="#0b1139" android:pathData="M130 51L105 54 65 23 71 82 49 107 69 103 49 131 77 121 67 148 95 137 102 165 130 190Z"/>
+        <path android:fillColor="#426eee" android:pathData="M130 51L108 55 65 23 83 83 60 99 87 94 57 124 87 112 73 141 99 129 105 159 130 190 118 147 105 119 119 114 109 80Z"/>
+        <path android:fillColor="#081533" android:pathData="M75 40L102 63 88 77ZM95 83L113 89 130 61 130 159 116 148 109 124 81 110 101 108 78 87Z"/>
+        <path android:fillColor="#70dbff" android:pathData="M65 23L84 63 80 44 106 58ZM130 51L105 63 96 79 116 65 130 82ZM49 131L81 116 69 129ZM83 86L102 84 116 95Z"/>
+        <path android:fillColor="#344ebd" android:pathData="M130 83L117 110 111 96 115 132 130 150Z"/>
+        <path android:fillColor="#9cf9ff" android:pathData="M130 109L116 145 130 141ZM80 88L110 100 117 109 102 105Z"/>
+        <path android:fillColor="#05ffff" android:pathData="M74 88L114 100 117 110 94 104Z"/>
+        <path android:fillColor="#ffffff" android:pathData="M87 94L109 100 115 107 103 104Z"/>
+    </group>
+    <path android:fillColor="#060f29" android:strokeColor="#70eaff" android:strokeWidth="1" android:pathData="M96 141L110 138 124 141 110 153Z"/>
+</vector>

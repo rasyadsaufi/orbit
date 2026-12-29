@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deliberately empty.
+
+    This module contributes no permissions, no components, no features and no
+    <uses-sdk> of its own. Everything it does happens inside the app's process
+    when the app asks, so there is nothing here that should reach the merged
+    manifest. An empty manifest is also what makes the minSdk story clean: the
+    only place this module's floor is declared is build.gradle.kts, where it
+    says 26.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+</manifest>

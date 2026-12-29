@@ -1,0 +1,48 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/app/build
+/app/release
+
+# Signing material. A keystore in a repository is the one mistake that cannot
+# be undone by a later commit, so the patterns are broad on purpose.
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# Google service configuration. Not used by this project - there is no Firebase
+# and no google-services.json - but the pattern costs nothing and rules out a
+# future accident.
+google-services.json
+
+# Never in version control: the OAuth client id lives in local.properties
+# (already ignored above), and the client secret lives nowhere at all, because
+# Android is a public client and there is nowhere in an APK to keep one.
+client_secret*.json
+
+# Superseded work kept on disk rather than deleted: the abandoned sync engine
+# (SyncStatus.kt and its test) and the delivery archives used to move files onto
+# this machine. Not part of the project; remove the folder by hand when ready.
+_to_delete/
+
+.kotlin/
+build/
+.env*
+*.pem
+*.key
+*.p12
+*.db*
+*.sqlite*
+*.apk
+*.aab
+*.gguf
+artifacts/
+secrets.properties
