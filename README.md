@@ -4,7 +4,7 @@
 
 Orbit brings three everyday routines into one dashboard. Check how much you’ve spent this month, find a document you annotated, or pick up your next workout. The core trackers work offline without an account.
 
-[Features](#features) · [Ask Orbit](#ask-orbit) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Getting started](#getting-started) · [Privacy](#privacy)
+[Features](#features) · [Ask Orbit](#ask-orbit) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Getting started](#getting-started) · [Self-host AI](#self-host-ask-orbit) · [Privacy](#privacy)
 
 ## Features
 
@@ -116,7 +116,18 @@ Keep machine-specific settings in the ignored root `local.properties` file. Add 
 | --- | --- |
 | Google Drive | Enable the Drive API in your Google Cloud project. Register your Android application and signing certificate, then set `orbit.googleWebClientId` to your web OAuth client ID. |
 | Local inference | Set `orbit.llamaCppDir` to a compatible llama.cpp source checkout. The [native build](llama/build.gradle.kts) specifies NDK 29.0.13113456 and CMake 3.31.6. Model weights are downloaded separately. |
-| Hosted AI | Replace `orbit.example.invalid` in the client and corresponding URL tests with your own service. The [Cloudflare Worker](backend/cloudflare-worker/README.md) implements both routes for Money and Notes using Gemini. Gym cloud routing is disabled. The included [n8n workflow](orbit-ask-n8n-workflow.json) is a routing example, not a complete backend. Keep provider keys on the server. |
+| Hosted AI | Follow the [Cloudflare Worker setup guide](backend/cloudflare-worker/README.md) to connect your own Gemini project. |
+
+## Self-host Ask Orbit
+
+**Orbit does not include a shared AI service or API credentials.** Cloud AI is optional. You control your own Cloudflare Worker, Gemini quota, and any usage charges.
+
+1. Create your own Gemini API key and a separate Orbit token.
+2. Deploy the included Worker and store both values as Cloudflare secrets.
+3. Replace the placeholder URLs in Android and rebuild the app.
+4. Enter only your Orbit token in **Settings → Ask Orbit AI** and test the connection.
+
+[Follow the step-by-step tutorial](backend/cloudflare-worker/README.md) for commands, file links, and troubleshooting. Money and Notes use Gemini. Gym cloud routing is disabled. No n8n setup is required.
 
 ## Privacy
 
