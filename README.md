@@ -31,11 +31,31 @@ The home screen combines a recent balance chart, monthly spending, and shortcuts
 
 ### Gym
 
-- **Training** — Build programs from an editable exercise library, log sets, time rest periods, and review completed sessions.
-- **Progress** — Follow weekly training volume and inspect individual exercise history to see how performance changes over time.
-- **Running** — Set a target, record a GPS route, and review distance, duration, pace, and past runs. Street maps are optional.
+- **Training** — Build programs from an editable exercise library, log working sets, time rest periods, and review completed sessions.
+- **Progress** — Track weekly training volume and individual exercise history. Open your Hunter profile from the Progress screen to check your level, rank, and XP.
 - **Nutrition** — Search the bundled food catalog, add custom foods, log portions, and track calorie, protein, carbohydrate, and fat goals.
-- **Nightfall** — A game-inspired profile turns daily training and nutrition goals into quests. Earn XP, advance from rank E to S, and view your stats on a radar chart. Rest days never cost XP.
+
+#### Nightfall
+
+Nightfall turns your workout and meal logs into daily quests. The Hunter dashboard shows your training streak, session count, and sets completed today.
+
+| Daily quest | XP |
+| --- | ---: |
+| Save a working set or a GPS run | 60 |
+| Reach three sets | 20 |
+| Log a meal | 20 |
+
+Each reward counts once per day. Complete all three to earn 100 XP and gain one level. Every five levels, your rank advances from E toward S. Rest days never cost XP.
+
+**Frost Gate** is a daily challenge against Veyr, the Frost Warden. Each working set removes 25 of Veyr’s 100 HP. A saved GPS run counts as one set, and logging a meal removes another 25 HP once per day. Warm-ups, practice sessions, and demo runs don’t count.
+
+For example, three working sets and a meal clear the gate and unlock the cosmetic **Frost Sigil**. Four working sets also clear it. Editing today’s records updates the result, and the gate resets each day.
+
+#### GPS running
+
+Set a distance goal and expand the map to follow your route. With street maps enabled, Orbit can show an approximate location while waiting for GPS. That estimate stays off the saved track.
+
+During a run, check live and average pace, moving time, elapsed time, speed, and elevation gain when available. Recording continues with the screen locked. Auto-pause uses 10 seconds without GPS movement. After a run, review the route and kilometer splits in your history.
 
 ## Ask Orbit
 
@@ -133,6 +153,6 @@ Keep machine-specific settings in the ignored root `local.properties` file. Add 
 
 - **Local storage** — Core records stay on the device during offline use. Screen locks limit what someone can see in the app. They do not encrypt the underlying databases or exported archives.
 - **Backup and restore** — Optional Google Drive backups support manual and scheduled uploads, resumable transfers, and restoration of records and attachments. Treat backup ZIP files as sensitive because Orbit does not encrypt them.
-- **Location** — Recording a run requires location permission. Enabling street maps sends tile requests to OpenStreetMap, which can reveal your approximate viewing area and IP address.
+- **Location** — Recording a run requires location permission. Gym backups include saved GPS routes. Enabling street maps sends tile requests to OpenStreetMap, which can reveal your approximate viewing area and IP address.
 - **Hosted AI** — With consent, the hosted client sends requests and relevant context to the configured service. You can revoke consent in the app.
 
