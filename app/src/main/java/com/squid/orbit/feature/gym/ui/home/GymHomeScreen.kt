@@ -119,32 +119,16 @@ fun GymHomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 TodayIconButton(Icons.AutoMirrored.Rounded.ArrowBack, "Back to Orbit", colors, onExitGym)
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                    Text("Orbit Gym", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black, color = colors.ink)
+                    Text("Nightfall", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black, color = colors.ink)
                     Text(today.format(DateTimeFormatter.ofPattern("EEE, d MMM", Locale.getDefault())),
                         style = MaterialTheme.typography.labelSmall, color = colors.muted)
                 }
                 TodayIconButton(Icons.Rounded.Settings, "Gym settings", colors, onOpenSettings)
             }
             Nightfall(state, today, { choosingMeal = true },
-                { viewModel.startPreset(com.squid.orbit.feature.gym.data.NightfallPlan.Ascent, onResumeWorkout) }, onOpenProgress)
-
-            TodayCard(colors, colors.action, Modifier.fillMaxWidth(),
-                onClick = if (active != null) onResumeWorkout else onStartWorkout) {
-                Row(Modifier.fillMaxWidth().heightIn(min = 76.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        TodayLabel(if (active == null) "TRAINING" else "IN PROGRESS", colors.actionInk)
-                        Text(if (active == null) "Start workout" else "Resume workout",
-                            color = colors.actionInk, style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Black)
-                        Text(if (active == null) "Choose a program or train free"
-                            else active.session.name + " · " + countLabel(active.completedSetCount, "set", "sets") + " done",
-                            color = colors.actionInk, style = MaterialTheme.typography.bodySmall)
-                    }
-                    if (split) BarbellIllustration(colors.actionInk, Modifier.size(82.dp))
-                    Icon(Icons.Rounded.ArrowOutward, null, tint = colors.actionInk, modifier = Modifier.size(17.dp))
-                }
-            }
+                { if (active != null) onResumeWorkout() else viewModel.startPreset(
+                    com.squid.orbit.feature.gym.data.NightfallPlan.Ascent, onResumeWorkout) },
+                onStartWorkout, onOpenProgress)
 
             ActivityBento(week, offset, today, state.settings.unit, state.ready, split, colors,
                 onPrevious = { viewModel.stepWeek(-1) }, onNext = { viewModel.stepWeek(1) })

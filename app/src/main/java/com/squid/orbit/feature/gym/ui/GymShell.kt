@@ -266,7 +266,8 @@ private fun GymTabBar(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(todayColors?.background ?: colors.surface.copy(alpha = 0.96f)),
+            .clip(RoundedCornerShape(topStart = 21.dp, topEnd = 21.dp))
+            .background(todayColors?.surface ?: colors.surface.copy(alpha = 0.96f)),
     ) {
         Box(
             modifier = Modifier
@@ -321,9 +322,9 @@ private fun GymTabItem(modifier: Modifier, tab: GymTab, selected: Boolean, today
     ) {
         Box(
             modifier = Modifier
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(14.dp))
                 .background(
-                    todayColors?.action?.copy(alpha = emphasis) ?: colors.gym.copy(alpha = 0.14f * emphasis),
+                    todayColors?.action?.copy(alpha = .16f * emphasis) ?: colors.gym.copy(alpha = 0.14f * emphasis),
                 )
                 .padding(horizontal = 13.dp, vertical = 6.dp),
             contentAlignment = Alignment.Center,
@@ -331,7 +332,7 @@ private fun GymTabItem(modifier: Modifier, tab: GymTab, selected: Boolean, today
             Icon(
                 imageVector = tab.icon,
                 contentDescription = tab.label,
-                tint = if (selected) todayColors?.actionInk ?: colors.gym
+                tint = if (selected) todayColors?.action ?: colors.gym
                     else todayColors?.muted ?: colors.textTertiary,
                 modifier = Modifier.size(21.dp),
             )
@@ -340,7 +341,7 @@ private fun GymTabItem(modifier: Modifier, tab: GymTab, selected: Boolean, today
         Text(
             text = tab.label,
             style = if (todayColors == null) MaterialTheme.typography.bodySmall else GymTodayTypography.labelMedium,
-            color = if (selected) todayColors?.ink ?: colors.textPrimary
+            color = if (selected) todayColors?.action ?: colors.textPrimary
                 else todayColors?.muted ?: colors.textTertiary,
             maxLines = 1,
         )

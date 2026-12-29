@@ -122,6 +122,10 @@ fun ProgressScreen(
         )
 
         Spacer(Modifier.height(spacing.xl))
+        if (view != ProgressView.Runs) {
+            com.squid.orbit.feature.gym.ui.home.ProgressHunter(state)
+            Spacer(Modifier.height(spacing.md))
+        }
         SegmentedTabs(
             options = ProgressView.entries,
             labelOf = { it.label },

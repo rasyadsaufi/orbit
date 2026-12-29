@@ -4,6 +4,15 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class NightfallTest {
+    @Test fun gateUsesDailyActivityWithoutOverkill() {
+        assertEquals(100, gateHealth(0, false))
+        assertEquals(75, gateHealth(0, true))
+        assertEquals(75, gateHealth(1, false))
+        assertEquals(25, gateHealth(3, false))
+        assertEquals(0, gateHealth(3, true))
+        assertEquals(0, gateHealth(4, false))
+        assertEquals(0, gateHealth(50, true))
+    }
     @Test fun dailyLimits(){
         assertEquals(0,dailyXp(0,false))
         assertEquals(20,dailyXp(0,true))

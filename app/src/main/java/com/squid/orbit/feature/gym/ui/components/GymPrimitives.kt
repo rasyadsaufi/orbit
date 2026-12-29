@@ -187,7 +187,9 @@ fun GymButton(
                 this.alpha = alpha
             }
             .clip(shape)
-            .background(if (bento) palette.action else accent.copy(alpha = if (colors.isDark) 0.16f else 0.12f))
+            .then(if (bento && colors.isDark) Modifier.background(androidx.compose.ui.graphics.Brush.horizontalGradient(
+                listOf(Color(0xff80f2ff), Color(0xff62a6ff))))
+                else Modifier.background(if (bento) palette.action else accent.copy(alpha = if (colors.isDark) 0.16f else 0.12f)))
             .border(1.dp, if (bento) colors.hairline else accent.copy(alpha = 0.40f), shape)
             .clickable(
                 interactionSource = interaction,

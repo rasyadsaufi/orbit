@@ -4,6 +4,9 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.FullscreenExit
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
@@ -90,7 +93,43 @@ private val trial by lazy {
     }
     if(error.isNotEmpty())TextButton({JogStore.error.value=""}){Label("$error  ×",Color(0xffffa0ac))}
     Label(when{r.demo->"DEMO  /  SIMULATED ROUTE";saved!=null->"GPS   ·   "+LocalDate.ofEpochDay(r.id.runDay());r.paused->"PAUSED";r.still->"AUTO-PAUSED";else->r.signal},Ice)
-    RunMap(r,streets,active)
+    var expanded by rememberSaveable(r.id) { mutableStateOf(false) }
+    val stats: @Composable () -> Unit = {
+        Block{
+            TripleLine("Distance · km" to (r.meters/1000).fmt(),"Moving time" to timeLabel(r.moving),"Avg · min/km" to pace(r.moving,r.meters))
+            val target=if(saved==null && !active)goal else r.goal
+            Meter((r.meters/1000/target).toFloat())
+            Label("${(r.meters/10/target).toInt()}% of $target km   ·   Elapsed ${timeLabel(r.elapsed)}")
+            val last=r.points.lastOrNull()
+            val from=r.points.lastOrNull{it.cut || it.seconds<=r.moving-30} ?: r.points.firstOrNull()
+            val livePace=if(last==null || from==null || r.still || r.paused)"–:––" else pace(r.moving-from.seconds,last.meters-from.meters)
+            val gain=if(r.points.any{it.altitude!=null})"${r.gain.roundToInt()} m" else "—"
+            Label("Speed "+(if(r.moving>0)(r.meters*3.6/r.moving).fmt() else "—")+" km/h   ·   Gain $gain")
+            if(active)Label("Live pace   $livePace /km",Ice,19)
+        }
+    }
+    Box(Modifier.fillMaxWidth().height(254.dp)) {
+        if(!expanded) RunMap(r,streets,active)
+        IconButton(onClick={expanded=true},modifier=Modifier.align(Alignment.TopStart)
+            .padding(6.dp).background(Navy.copy(alpha=.88f),RoundedCornerShape(12.dp))){
+            Icon(Icons.Rounded.Fullscreen,"Expand map",tint=Ice)
+        }
+    }
+    if(expanded) androidx.compose.ui.window.Dialog(onDismissRequest={expanded=false},
+        properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,decorFitsSystemWindows=false)){
+        BoxWithConstraints(Modifier.fillMaxSize().background(Navy).safeDrawingPadding()){
+            RunMap(r,streets,active,Modifier.fillMaxSize().padding(bottom=maxHeight*.24f))
+            IconButton(onClick={expanded=false},modifier=Modifier.align(Alignment.TopStart)
+                .padding(6.dp).background(Navy,RoundedCornerShape(12.dp))){
+                Icon(Icons.Rounded.FullscreenExit,"Close expanded map",tint=Ice)
+            }
+            Column(Modifier.align(Alignment.BottomCenter)
+                .padding(start=12.dp,end=12.dp,bottom=maxOf(16.dp,maxHeight*.12f))
+                .heightIn(max=maxHeight*.45f).verticalScroll(rememberScrollState())) {
+                stats()
+            }
+        }
+    }
     if(!r.demo){
         Row(verticalAlignment=Alignment.CenterVertically){
             Label("Street map  ·  OpenStreetMap",Mist,13)
@@ -98,18 +137,7 @@ private val trial by lazy {
             Switch(streets,{if(it)confirm="streets" else streets=false})
         }
     }
-    Block{
-        TripleLine("Distance · km" to (r.meters/1000).fmt(),"Moving time" to timeLabel(r.moving),"Avg · min/km" to pace(r.moving,r.meters))
-        val target=if(saved==null && !active)goal else r.goal
-        Meter((r.meters/1000/target).toFloat())
-        Label("${(r.meters/10/target).toInt()}% of $target km   ·   Elapsed ${timeLabel(r.elapsed)}")
-        val last=r.points.lastOrNull()
-        val from=r.points.lastOrNull{it.cut || it.seconds<=r.moving-30} ?: r.points.firstOrNull()
-        val livePace=if(last==null || from==null || r.still || r.paused)"–:––" else pace(r.moving-from.seconds,last.meters-from.meters)
-        val gain=if(r.points.any{it.altitude!=null})"${r.gain.roundToInt()} m" else "—"
-        Label("Speed "+(if(r.moving>0)(r.meters*3.6/r.moving).fmt() else "—")+" km/h   ·   Gain $gain")
-        if(active)Label("Live pace   $livePace /km",Ice,19)
-    }
+    stats()
     if(saved!=null){
         Action(if(historyFirst)"Back to runs" else "Back to jogging"){detail=0}
         TextButton({confirm="delete"}){Label("Delete this run",Color(0xffff9eaa))}
@@ -137,7 +165,7 @@ private val trial by lazy {
             Label("Auto-pause ")
             Switch(auto,{auto=it;prefs.edit().putBoolean("auto",it).apply()})
         }
-        Label("GPS records while your screen is locked. Routes stay on this device. Auto-pause uses 10 seconds without GPS movement. Demo runs award no XP.",Mist,13)
+        Label("GPS records while your screen is locked. Gym backups include GPS routes. Auto-pause uses 10 seconds without GPS movement. Demo runs award no XP.",Mist,13)
     }
     Label("Kilometre splits",Color.White,20)
     val splits=remember(r.id,r.points.size,r.moving.toInt()){r.splits()}

@@ -62,8 +62,8 @@ internal val GymTodayTypography = Typography()
 
 internal fun gymTodayColors(dark: Boolean): GymTodayColors {
     return if (dark) GymTodayColors(
-        true, Color(0xFF070D1B), Color(0xFF101D33), Color(0xFFF5F5F5),
-        Color(0xFFA4B4CE), Color(0xFF2B4264), Color(0xFF65E8FF),
+        true, Color(0xFF070D1C), Color(0xFF101D33), Color(0xFFF5F5F5),
+        Color(0xFFA4B4CE), Color(0xFF243654), Color(0xFF65E8FF),
         Color(0xFF101D33), Color(0xFF162648), Color(0xFF101D33), Color(0xFF65E8FF), Color(0xFF101D33),
     ) else GymTodayColors(
         false, Color(0xFFFAF7EE), Color.White, Color(0xFF171717),
@@ -80,7 +80,7 @@ internal fun TodayCard(
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(19.dp)
     val action = if (onClick == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onClick)
     Column(
         modifier = modifier.clip(shape).background(fill).border(1.dp, colors.border, shape)

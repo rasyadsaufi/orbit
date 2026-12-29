@@ -74,7 +74,7 @@ internal fun TrainingBento(dark: Boolean, compactTitle: Boolean = false, content
             typography = if (compactTitle) GymTodayTypography.copy(
                 displaySmall = GymTodayTypography.displaySmall.copy(fontSize = 29.sp, lineHeight = 34.sp),
             ) else GymTodayTypography,
-            shapes = Shapes(large = RoundedCornerShape(14.dp), extraLarge = RoundedCornerShape(16.dp)),
+            shapes = Shapes(large = RoundedCornerShape(18.dp), extraLarge = RoundedCornerShape(20.dp)),
         ) {
             Box(Modifier.fillMaxSize().background(palette.background)) { content() }
         }
@@ -97,7 +97,10 @@ internal fun TrainingSurface(
     }
     val colors = OrbitTheme.colors
     Box(
-        modifier.clip(shape).background(fill ?: colors.surface).border(1.dp, colors.hairline, shape)
+        modifier.clip(shape).then(if(fill == null && colors.isDark)
+            Modifier.background(androidx.compose.ui.graphics.Brush.linearGradient(
+                listOf(Color(0xff111f38),Color(0xff0b1325))))
+            else Modifier.background(fill ?: colors.surface)).border(1.dp, colors.hairline, shape)
             .then(if (onClick == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onClick))
             .padding(padding),
         content = content,

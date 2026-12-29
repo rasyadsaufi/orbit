@@ -55,7 +55,7 @@ private val nightFilter=ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
     -.65f,0f,0f,0f,170f, 0f,-.66f,0f,0f,185f, 0f,0f,-.55f,0f,175f, 0f,0f,0f,1f,0f
 )))
 @Composable
-internal fun RunMap(r:Track, streets:Boolean, recording:Boolean){
+internal fun RunMap(r:Track, streets:Boolean, recording:Boolean, modifier:Modifier=Modifier.height(254.dp)){
     val cache=LocalContext.current.cacheDir
     val link=LocalUriHandler.current
     var zoom by remember(r.id){mutableIntStateOf(0)}
@@ -93,7 +93,7 @@ internal fun RunMap(r:Track, streets:Boolean, recording:Boolean){
     }
     val estimate = preview?.takeIf { waiting }
     val points = if (estimate == null) r.points else listOf(Fix(estimate.latitude, estimate.longitude, null, 0.0, 0.0, true))
-    BoxWithConstraints(Modifier.fillMaxWidth().height(254.dp).clip(RoundedCornerShape(18.dp))
+    BoxWithConstraints(modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
         .background(Color(0xFF0D1D34))){
         if(points.isEmpty()){
             val hint = when {
@@ -167,7 +167,7 @@ internal fun RunMap(r:Track, streets:Boolean, recording:Boolean){
         }
         if (estimate != null) {
             Text(if (r.paused) "Paused · Last estimate" else "Approximate · Waiting for GPS",
-                Modifier.align(Alignment.TopStart).padding(start=8.dp,top=8.dp,end=66.dp)
+                Modifier.align(Alignment.TopStart).padding(start=60.dp,top=32.dp,end=66.dp)
                     .background(Navy, RoundedCornerShape(6.dp)).padding(7.dp),
                 color=Ice,fontSize=12.sp)
         }
@@ -179,7 +179,7 @@ internal fun RunMap(r:Track, streets:Boolean, recording:Boolean){
                 }.padding(horizontal=14.dp,vertical=9.dp),color=Ice,fontSize=20.sp)
             }
         }
-        if(show)Text("© OpenStreetMap contributors",Modifier.align(Alignment.BottomStart)
+        if(show)Text("© OpenStreetMap contributors",Modifier.align(Alignment.TopCenter)
             .background(Navy).clickable{link.openUri("https://www.openstreetmap.org/copyright")}.padding(4.dp),
             color=Color.White,fontSize=11.sp)
     }

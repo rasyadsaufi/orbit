@@ -51,3 +51,7 @@ internal fun pace(seconds: Double, meters: Double) =
 
 internal fun dailyXp(sets: Int, meal: Boolean) =
     (if(sets>=3) 80 else if(sets>0) 60 else 0) + (if(meal) 20 else 0)
+
+// Pure projection of the same eligible activity as XP. No separate reward ledger.
+internal fun gateHealth(sets: Int, meal: Boolean): Int =
+    (100 - 25 * sets.coerceIn(0, 4) - if (meal) 25 else 0).coerceAtLeast(0)
