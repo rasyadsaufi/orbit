@@ -61,11 +61,49 @@ internal fun RunMap(r:Track, streets:Boolean, recording:Boolean){
     var zoom by remember(r.id){mutableIntStateOf(0)}
     var pan by remember(r.id){mutableStateOf(Offset.Zero)}
     var follow by remember(r.id,recording){mutableStateOf(recording)}
-    val points=r.points
+    // Map-only preview. Never add an approximate position to the saved track.
+    val context = LocalContext.current
+    var preview by remember(r.id, streets) { mutableStateOf<android.location.Location?>(null) }
+    val waiting = recording && streets && !r.demo && r.points.isEmpty()
+    DisposableEffect(waiting, r.id, r.paused, context) {
+        val manager = context.getSystemService(android.location.LocationManager::class.java)
+        val listener = object : android.location.LocationListener {
+            override fun onLocationChanged(loc: android.location.Location) {
+                val age = (android.os.SystemClock.elapsedRealtimeNanos() - loc.elapsedRealtimeNanos) / 1_000_000
+                if (age in 0L..60000L && loc.hasAccuracy() && loc.accuracy in 0f..1500f &&
+                    (preview == null || loc.accuracy <= preview!!.accuracy)) preview = loc
+            }
+            override fun onProviderDisabled(provider: String) {}
+            override fun onProviderEnabled(provider: String) {}
+            @Deprecated("Legacy GPS callback")
+            override fun onStatusChanged(provider: String, status: Int, extras: android.os.Bundle?) {}
+        }
+        if (waiting && !r.paused && context.checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
+            == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            for (provider in listOf(android.location.LocationManager.NETWORK_PROVIDER, android.location.LocationManager.GPS_PROVIDER)) {
+                runCatching {
+                    if (manager.isProviderEnabled(provider)) {
+                        manager.getLastKnownLocation(provider)?.let(listener::onLocationChanged)
+                        manager.requestLocationUpdates(provider, 3000L, 0f, listener, android.os.Looper.getMainLooper())
+                    }
+                }
+            }
+        }
+        onDispose { runCatching { manager.removeUpdates(listener) } }
+    }
+    val estimate = preview?.takeIf { waiting }
+    val points = if (estimate == null) r.points else listOf(Fix(estimate.latitude, estimate.longitude, null, 0.0, 0.0, true))
     BoxWithConstraints(Modifier.fillMaxWidth().height(254.dp).clip(RoundedCornerShape(18.dp))
         .background(Color(0xFF0D1D34))){
         if(points.isEmpty()){
-            Text("Waiting for GPS fix",Modifier.align(Alignment.Center),color=Ice)
+            val hint = when {
+                r.demo -> "Starting demo…"
+                r.paused -> "GPS paused. Tap Resume to find your location."
+                r.elapsed >= 15 -> "Still finding GPS. Move outdoors and check that Precise location is on for Orbit."
+                else -> "Finding your location…"
+            }
+            Text(hint, Modifier.align(Alignment.Center).padding(24.dp), color=Ice,
+                textAlign=androidx.compose.ui.text.style.TextAlign.Center)
             return@BoxWithConstraints
         }
         val width=constraints.maxWidth.toFloat()
@@ -77,7 +115,7 @@ internal fun RunMap(r:Track, streets:Boolean, recording:Boolean){
         val dx=coords.maxOf{it.first}-west
         val dy=coords.maxOf{it.second}-north
         val fit=floor(log2(min(width*.74/max(dx,1e-9),height*.70/max(dy,1e-9))/tile)).toInt().coerceIn(1,17)
-        val z=((if(follow)17 else fit)+zoom).coerceIn(1,19)
+        val z=((if(estimate != null) 14 else if(follow)17 else fit)+zoom).coerceIn(1,19)
         val n=1 shl z
         val scale=tile.toDouble()*n
         val left=(if(follow)coords.last().first else west+dx/2)*scale-width/2-pan.x
@@ -126,6 +164,12 @@ internal fun RunMap(r:Track, streets:Boolean, recording:Boolean){
                 drawCircle(Color.White,8.dp.toPx(),xy(i))
                 drawCircle(if(i==0) Violet else Color(0xff008eb5),6.dp.toPx(),xy(i))
             }
+        }
+        if (estimate != null) {
+            Text(if (r.paused) "Paused · Last estimate" else "Approximate · Waiting for GPS",
+                Modifier.align(Alignment.TopStart).padding(start=8.dp,top=8.dp,end=66.dp)
+                    .background(Navy, RoundedCornerShape(6.dp)).padding(7.dp),
+                color=Ice,fontSize=12.sp)
         }
         Column(Modifier.align(Alignment.TopEnd).padding(8.dp)){
             listOf(1,-1,0).forEach { d ->
